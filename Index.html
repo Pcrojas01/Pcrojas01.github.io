@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juan Rojas | Portafolio</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.08);
+      --text:#e8eefc;
+      --muted:#b7c3e1;
+      --line:rgba(255,255,255,.12);
+      --brand:#10b981; /* verde */
+      --brand2:#059669;
+      --danger:#ef4444;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 0%, rgba(16,185,129,.22), transparent 60%),
+        radial-gradient(800px 520px at 90% 10%, rgba(99,102,241,.18), transparent 60%),
+        radial-gradient(700px 480px at 50% 100%, rgba(14,165,233,.12), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:100;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      font-weight:900;
+      letter-spacing:-.3px;
+    }
+    .brand-badge{
+      width:40px;height:40px;border-radius:12px;
+      background: linear-gradient(135deg, var(--brand2), var(--brand));
+      display:grid;place-items:center;
+      box-shadow: 0 10px 20px rgba(16,185,129,.25);
+      font-size:18px;
+    }
+    .brand small{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:2px}
+    nav ul{
+      list-style:none;margin:0;padding:0;
+      display:flex;gap:10px;align-items:center;
+    }
+    .navlink{
+      padding:10px 12px;border-radius:12px;
+      color:var(--muted);
+      font-weight:800;
+      font-size:13px;
+      border:1px solid transparent;
+      transition:.2s ease;
+    }
+    .navlink:hover{
+      color:var(--text);
+      border-color:var(--line);
+      background: rgba(255,255,255,.04);
+      transform: translateY(-1px);
+    }
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      border:none;cursor:pointer;
+      padding:11px 14px;border-radius:12px;
+      font-weight:900;font-size:13px;
+      display:inline-flex;align-items:center;gap:10px;
+      transition:.2s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand2), var(--brand));
+      color:#062014;
+      box-shadow: 0 12px 22px rgba(16,185,129,.22);
+    }
+    .btn.primary:hover{transform: translateY(-2px); box-shadow: 0 16px 26px rgba(16,185,129,.28);}
+    .btn.ghost{
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      color:var(--text);
+    }
+    .btn.ghost:hover{transform: translateY(-2px); background: rgba(255,255,255,.08);}
+
+    /* Hero */
+    .hero{
+      padding: 44px 0 28px;
+    }
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+    }
+    .hero-main{
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .glow{
+      position:absolute;inset:-120px -120px auto auto;
+      width:320px;height:320px;border-radius:50%;
+      background: radial-gradient(circle, rgba(16,185,129,.35), transparent 60%);
+      filter: blur(2px);
+      pointer-events:none;
+    }
+    .kicker{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-weight:800;
+      font-size:12px;
+    }
+    .kicker .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 6px rgba(16,185,129,.14);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:38px;
+      line-height:1.08;
+      letter-spacing:-1px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.6;
+      margin-bottom:18px;
+      max-width: 58ch;
+    }
+    .hero-cta{
+      display:flex;gap:10px;flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .hero-side{
+      padding:22px;
+      display:flex;flex-direction:column;gap:14px;
+      justify-content:space-between;
+    }
+    .avatar{
+      display:flex;gap:14px;align-items:center;
+    }
+    .avatar-circle{
+      width:64px;height:64px;border-radius:50%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), transparent 55%),
+        linear-gradient(135deg, rgba(16,185,129,.9), rgba(99,102,241,.7));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 12px 26px rgba(0,0,0,.35);
+    }
+    .avatar h3{margin:0;font-size:16px}
+    .avatar p{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:12px}
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+    .mini{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding:12px;
+      background: rgba(255,255,255,.04);
+    }
+    .mini b{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    .mini strong{font-size:18px;letter-spacing:-.3px}
+    .mini span{display:block;margin-top:4px;color:var(--muted);font-size:12px;font-weight:700}
+
+    /* Sections */
+    section{padding: 26px 0}
+    .section-title{
+      display:flex;align-items:flex-end;justify-content:space-between;
+      gap:12px;margin-bottom:14px;
+    }
+    .section-title h2{
+      margin:0;font-size:22px;letter-spacing:-.4px;
+    }
+    .section-title p{margin:0;color:var(--muted);font-weight:700;font-size:13px}
+
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+    }
+    .panel{
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      box-shadow: 0 10px 22px rgba(0,0,0,.28);
+    }
+
+    .highlights{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 16px;
+      padding:12px;
+      font-weight:900;
+      font-size:13px;
+      color: var(--text);
+    }
+    .pill small{
+      display:block;
+      font-weight:800;
+      font-size:11px;
+      margin-top:6px;
+      color: var(--muted);
+      line-height:1.4;
+    }
+
+    /* Projects */
+    .projects{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:14px;
+    }
+    .project{
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      box-shadow: 0 10px 22px rgba(0,0,0,.28);
+      transition:.2s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .project:hover{
+      transform: translateY(-4px);
+      border-color: rgba(16,185,129,.35);
+      background: rgba(255,255,255,.05);
+    }
+    .project .top{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+      margin-bottom:10px;
+    }
+    .project .icon{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(16,185,129,.9), rgba(99,102,241,.65));
+      display:grid;place-items:center;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 10px 20px rgba(0,0,0,.25);
+      font-size:20px;
+      flex:0 0 auto;
+    }
+    .project h3{margin:0;font-size:16px;letter-spacing:-.2px}
+    .project p{margin:8px 0 12px;color:var(--muted);font-size:13px;line-height:1.55}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .chip{
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-weight:900;font-size:11px;
+    }
+    .project-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn.sm{padding:10px 12px;font-size:12px;border-radius:12px}
+
+    /* Skills */
+    .skills-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .badges{display:flex;flex-wrap:wrap;gap:8px}
+    .badge{
+      padding:8px 10px;border-radius:999px;
+      background: rgba(16,185,129,.12);
+      border:1px solid rgba(16,185,129,.22);
+      color: var(--text);
+      font-weight:900;
+      font-size:12px;
+    }
+    .bars{display:grid;gap:10px;margin-top:12px}
+    .bar{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding:10px;
+      background: rgba(255,255,255,.04);
+    }
+    .bar .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .bar .row span{font-size:12px;font-weight:900;color:var(--muted)}
+    .track{
+      height:10px;border-radius:999px;
+      background: rgba(255,255,255,.08);
+      overflow:hidden;
+    }
+    .fill{
+      height:100%;
+      border-radius:999px;
+      background: linear-gradient(135deg, var(--brand2), var(--brand));
+      width: 50%;
+    }
+
+    /* Contact */
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .info-card{
+      padding:16px;border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      box-shadow: 0 10px 22px rgba(0,0,0,.28);
+    }
+    .info-row{
+      padding:12px;border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      margin-top:10px;
+      color: var(--muted);
+      font-weight:800;
+      font-size:13px;
+    }
+    .info-row b{color:var(--text)}
+    form{display:grid;gap:10px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline:none;
+      font-weight:800;
+      font-size:13px;
+    }
+    textarea{min-height:120px;resize:vertical}
+    input::placeholder, textarea::placeholder{color: rgba(183,195,225,.75)}
+    .hint{color:var(--muted);font-size:12px;font-weight:800}
+
+    /* Footer */
+    footer{
+      padding:22px 0 30px;
+      border-top:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      margin-top: 22px;
+    }
+    .footer-row{
+      display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+      color:var(--muted);
+      font-weight:800;
+      font-size:13px;
+    }
+    .links{display:flex;gap:10px;flex-wrap:wrap}
+    .link{
+      padding:10px 12px;border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      transition:.2s ease;
+    }
+    .link:hover{transform: translateY(-2px); background: rgba(255,255,255,.06); color:var(--text)}
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      top: 92px;
+      right: 16px;
+      background: rgba(15, 23, 42, .92);
+      border:1px solid rgba(255,255,255,.14);
+      padding: 12px 14px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display:flex;align-items:center;gap:10px;
+      z-index: 9999;
+      opacity:0;
+      transform: translateX(12px);
+      pointer-events:none;
+      transition: .25s ease;
+    }
+    .toast.show{opacity:1;transform: translateX(0)}
+    .toast .ticon{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--brand2), var(--brand));
+      display:grid;place-items:center;
+      color:#062014;font-weight:900;
+    }
+    .toast .ttext{font-weight:900}
+    .toast small{display:block;color:var(--muted);font-weight:800;font-size:12px;margin-top:2px}
+
+    /* WhatsApp Floating */
+    .wsp-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:60px;height:60px;border-radius:50%;
+      background:#25D366;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow: 0 12px 26px rgba(0,0,0,.35);
+      z-index: 3000;
+      transition: transform .2s ease;
+    }
+    .wsp-float:hover{transform: scale(1.06)}
+    .wsp-tooltip{
+      position:fixed;
+      right:88px;
+      bottom:30px;
+      background:#0b1220;
+      border:1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:12px;
+      font-weight:900;
+      opacity:0;
+      transform: translateY(8px);
+      pointer-events:none;
+      transition:.2s ease;
+      z-index:3000;
+    }
+    .wsp-float:hover + .wsp-tooltip{opacity:1;transform: translateY(0)}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform: translateY(14px); transition: .6s cubic-bezier(.2,.9,.2,1)}
+    .reveal.in{opacity:1; transform: translateY(0)}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-wrap{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .nav-actions{gap:8px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#inicio" aria-label="Inicio">
+          <div class="brand-badge">JR</div>
+          <div>
+            Juan Rojas
+            <small>Portafolio • Desarrollo de Software</small>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación">
+          <ul>
+            <li><a class="navlink" href="#inicio">Inicio</a></li>
+            <li><a class="navlink" href="#sobre">Sobre mí</a></li>
+            <li><a class="navlink" href="#proyectos">Proyectos</a></li>
+            <li><a class="navlink" href="#habilidades">Habilidades</a></li>
+            <li><a class="navlink" href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn ghost" href="#proyectos">Ver proyectos</a>
+          <a class="btn primary" id="downloadCv" href="#" download="Juan_Rojas_CV.pdf">Descargar CV</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="inicio" class="hero">
+    <div class="container">
+      <div class="hero-wrap">
+        <div class="card hero-main reveal">
+          <div class="glow"></div>
+          <div class="kicker"><span class="dot"></span> Disponible para proyectos y vacantes junior/tecnólogo</div>
+          <h1>Tecnólogo en Desarrollo de Software</h1>
+          <p class="subtitle">
+            Construyo soluciones web y backend con enfoque práctico: <b>Node.js/Express</b>,
+            <b>SQL</b> y front moderno (HTML/CSS/JS). También tengo experiencia en <b>Android (Kotlin)</b>
+            y manejo avanzado de <b>Excel / Power Query</b>.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="#proyectos">🚀 Ver proyectos</a>
+            <a class="btn ghost" href="#contacto">💬 Contactarme</a>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-weight:800;font-size:12px;">
+            📩 <a href="mailto:rojastarapuesjuancamilo@gmail.com" style="text-decoration:underline">rojastarapuesjuancamilo@gmail.com</a> •
+            📱 <a href="https://wa.me/573015646091" target="_blank" style="text-decoration:underline">+57 301 564 6091</a>
+          </div>
+        </div>
+
+        <div class="card hero-side reveal">
+          <div class="avatar">
+            <div class="avatar-circle" aria-hidden="true"></div>
+            <div>
+              <h3>Juan Camilo Rojas</h3>
+              <p>Backend • Frontend • Excel Avanzado</p>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini">
+              <b>Especialidad</b>
+              <strong>Full-Stack</strong>
+              <span>Web + APIs + UI</span>
+            </div>
+            <div class="mini">
+              <b>Stack principal</b>
+              <strong>Node.js</strong>
+              <span>Express, SQL, REST</span>
+            </div>
+            <div class="mini">
+              <b>Enfoque</b>
+              <strong>Portafolio</strong>
+              <span>Proyectos demostrables</span>
+            </div>
+          </div>
+
+          <a class="btn primary" href="#proyectos" style="justify-content:center;">📌 Ver mis proyectos</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="sobre">
+    <div class="container">
+      <div class="section-title">
+        <h2>Sobre mí</h2>
+        <p>Resumen corto + lo que aporto</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel reveal">
+          <p style="margin:0;color:var(--muted);line-height:1.75;font-weight:800;font-size:14px;">
+            Soy <b>Juan Rojas</b>, tecnólogo en formación y desarrollador enfocado en construir
+            aplicaciones funcionales de principio a fin. Me gusta trabajar con
+            <b>APIs</b>, bases de datos y UI limpia. Me muevo bien en entornos donde se requiere
+            lógica, orden y entregables rápidos. <br><br>
+            Además, tengo un plus fuerte en <b>Excel</b> (tablas, limpieza de datos, automatización y Power Query),
+            lo que me ayuda a resolver tareas de análisis y operación.
+          </p>
+        </div>
+
+        <div class="panel reveal">
+          <div class="highlights">
+            <div class="pill">Excel / Power Query
+              <small>Transformación, limpieza, análisis y reportes.</small>
+            </div>
+            <div class="pill">Node.js + Express
+              <small>APIs REST, validaciones, rutas, middleware.</small>
+            </div>
+            <div class="pill">Bases de datos
+              <small>SQLite / PostgreSQL / MongoDB (según proyecto).</small>
+            </div>
+            <div class="pill">Android (Kotlin)
+              <small>Consumo de APIs, CRUD y pantallas.</small>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-weight:800;font-size:13px;line-height:1.6;">
+            ✅ Busco oportunidades donde pueda crecer con buenas prácticas, aportar disciplina y construir productos reales.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="proyectos">
+    <div class="container">
+      <div class="section-title">
+        <h2>Proyectos</h2>
+        <p>4 demos tipo portafolio (con links editables)</p>
+      </div>
+
+      <div class="projects">
+        <!-- 1 -->
+        <article class="project reveal">
+          <div class="top">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="icon">🛒</div>
+              <div>
+                <h3>MercaFresh (Supermercado Web)</h3>
+                <p>Catálogo, filtros, carrito, cupón demo, checkout simulado, modal de pedido y WhatsApp flotante.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+            <span class="chip">UI/UX</span><span class="chip">Local demo</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn sm primary" href="#" target="_blank">🌐 Demo</a>
+            <a class="btn sm ghost" href="#" target="_blank">💻 Código</a>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="project reveal">
+          <div class="top">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="icon">📩</div>
+              <div>
+                <h3>API de Contacto (Node + SQLite)</h3>
+                <p>API REST para formulario: validaciones, endpoints, stats, estados y persistencia con SQLite.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SQLite</span>
+            <span class="chip">REST</span><span class="chip">express-validator</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn sm primary" href="#" target="_blank">📄 Demo</a>
+            <a class="btn sm ghost" href="#" target="_blank">💻 Código</a>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="project reveal">
+          <div class="top">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="icon">📅</div>
+              <div>
+                <h3>Sistema de Reservas (Universidad)</h3>
+                <p>Backend con controladores y roles (ADMIN / usuarios). Front Vue con rutas por rol y flujo de reservas.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Vue.js</span>
+            <span class="chip">Roles</span><span class="chip">PDF / correo</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn sm primary" href="#" target="_blank">🌐 Demo</a>
+            <a class="btn sm ghost" href="#" target="_blank">💻 Código</a>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="project reveal">
+          <div class="top">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div class="icon">🧩</div>
+              <div>
+                <h3>Proyecto Zeta (Express + MongoDB)</h3>
+                <p>Proyecto con vistas HTML clásicas, estructura routes/controllers/views, listo para pruebas y crecimiento.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">MVC</span>
+            <span class="chip">Views</span><span class="chip">Routing</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn sm primary" href="#" target="_blank">📄 Demo</a>
+            <a class="btn sm ghost" href="#" target="_blank">💻 Código</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel reveal" style="margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
+          <div style="color:var(--muted);font-weight:800;font-size:13px;line-height:1.6;">
+            Tip bro: cuando subas a GitHub Pages / Netlify, reemplaza los botones “Demo/Código” con tus links reales.
+          </div>
+          <a class="btn ghost" href="#contacto">¿Quieres que lo vea? →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="habilidades">
+    <div class="container">
+      <div class="section-title">
+        <h2>Habilidades</h2>
+        <p>Lo que manejo y en qué destaco</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="panel reveal">
+          <div style="font-weight:900;margin-bottom:10px;">Stacks y herramientas</div>
+          <div class="badges">
+            <span class="badge">Node.js</span>
+            <span class="badge">Express</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">HTML/CSS</span>
+            <span class="badge">SQLite / PostgreSQL</span>
+            <span class="badge">MongoDB</span>
+            <span class="badge">Vue.js</span>
+            <span class="badge">Android Kotlin</span>
+            <span class="badge">Excel / Power Query</span>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-weight:800;font-size:13px;line-height:1.6;">
+            En portafolio me enfoco en entregar <b>proyectos demostrables</b> (demos y repos), con buen diseño y lógica clara.
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div style="font-weight:900;margin-bottom:10px;">Nivel (estimado)</div>
+          <div class="bars">
+            <div class="bar">
+              <div class="row"><span>Frontend (HTML/CSS/JS)</span><span>80%</span></div>
+              <div class="track"><div class="fill" style="width:80%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="row"><span>Backend (Node/Express)</span><span>78%</span></div>
+              <div class="track"><div class="fill" style="width:78%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="row"><span>Bases de datos</span><span>72%</span></div>
+              <div class="track"><div class="fill" style="width:72%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="row"><span>Excel / Power Query</span><span>85%</span></div>
+              <div class="track"><div class="fill" style="width:85%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contacto</h2>
+        <p>Escríbeme y lo hablamos</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-card reveal">
+          <div style="font-weight:900;font-size:16px;margin-bottom:8px;">📌 Datos</div>
+          <div class="info-row"><b>Correo:</b> <a href="mailto:rojastarapuesjuancamilo@gmail.com" style="text-decoration:underline">rojastarapuesjuancamilo@gmail.com</a></div>
+          <div class="info-row"><b>WhatsApp:</b> <a href="https://wa.me/573015646091" target="_blank" style="text-decoration:underline">+57 301 564 6091</a></div>
+          <div class="info-row"><b>Ubicación:</b> Colombia</div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn primary" href="https://wa.me/573015646091?text=Hola%20Juan%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20contigo" target="_blank">💬 WhatsApp</a>
+            <a class="btn ghost" href="mailto:rojastarapuesjuancamilo@gmail.com?subject=Contacto%20por%20portafolio&body=Hola%20Juan%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo.">✉️ Email</a>
+          </div>
+
+          <div style="margin-top:10px;color:var(--muted);font-weight:800;font-size:12px;line-height:1.6;">
+            *Esto es un portafolio: el formulario es demo (muestra confirmación). Si quieres, luego lo conectamos a tu API de Contacto.
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div style="font-weight:900;font-size:16px;margin-bottom:8px;">📝 Envíame un mensaje</div>
+          <form id="contactForm">
+            <input required name="name" placeholder="Tu nombre" />
+            <input required type="email" name="email" placeholder="Tu correo" />
+            <textarea required name="message" placeholder="Tu mensaje"></textarea>
+            <button class="btn primary" type="submit" style="justify-content:center;">Enviar</button>
+            <div class="hint">Se mostrará un mensaje de confirmación (demo).</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div>© <span id="year"></span> Juan Rojas • Hecho con HTML/CSS/JS</div>
+        <div class="links">
+          <!-- Cambia estos links cuando tengas tus perfiles -->
+          <a class="link" href="#" target="_blank">GitHub</a>
+          <a class="link" href="#" target="_blank">LinkedIn</a>
+          <a class="link" href="mailto:rojastarapuesjuancamilo@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp floating -->
+  <a class="wsp-float"
+     href="https://wa.me/573015646091?text=Hola%20Juan%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20contigo"
+     target="_blank"
+     aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="white" d="M16 3C9.4 3 4 8.3 4 14.8c0 2.3.7 4.6 2 6.5L4.7 29l7.9-1.3c1.8 1 3.9 1.6 6.1 1.6 6.6 0 12-5.3 12-11.8S22.6 3 16 3zm7 16.2c-.3.9-1.6 1.6-2.2 1.7-.6.1-1.3.2-2.1-.1-.5-.2-1.1-.4-1.9-.8-3.3-1.4-5.4-4.7-5.6-4.9-.1-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.6 1 2.5 1.1 2.7.1.2.1.4 0 .6-.1.2-.2.4-.3.6-.1.1-.3.3-.4.5-.1.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.4 2.7 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 2 .9 2.3 1.1.3.2.5.2.6.4.1.2.1 1-.2 1.9z"/>
+    </svg>
+  </a>
+  <div class="wsp-tooltip">Hablemos por WhatsApp</div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="ticon">✓</div>
+    <div>
+      <div class="ttext" id="toastText">Listo</div>
+      <small id="toastSub">Acción realizada</small>
+    </div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // CV download: (demo) - si no tienes PDF, mostramos toast
+    const cvBtn = document.getElementById('downloadCv');
+    cvBtn.addEventListener('click', (e) => {
+      // Si no tienes el PDF en la misma carpeta, esto evitará error raro:
+      // (cuando tengas tu PDF real, quita estas 2 líneas)
+      e.preventDefault();
+      toast("CV (demo)", "Cuando tengas el PDF, lo pones en la misma carpeta y activamos la descarga.");
+    });
+
+    // Contact form (demo)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value.trim() || "Tu mensaje";
+      toast("Mensaje enviado ✅", "Gracias, " + name + ". (Formulario demo)");
+      form.reset();
+    });
+
+    // Toast helper
+    const toastEl = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    const toastSub = document.getElementById('toastSub');
+    let toastTimer;
+
+    function toast(title, subtitle){
+      toastText.textContent = title;
+      toastSub.textContent = subtitle || "";
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 2200);
+    }
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.12});
+
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>
